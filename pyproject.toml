@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-eval-pipeline"
+version = "1.0.0"
+description = "Automated LLM Evaluation Pipeline with Regression Testing using DeepEval, Groq, Pytest, and GitHub Actions"
+readme = "README.md"
+requires-python = ">=3.9"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+asyncio_mode = "auto"
+markers = [
+    "unit: Unit tests for dataset, client, config, and reporting",
+    "regression: DeepEval LLM evaluation & quality regression tests",
+    "slow: Tests requiring full dataset evaluation"
+]
